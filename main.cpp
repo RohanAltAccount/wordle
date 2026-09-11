@@ -45,7 +45,8 @@ extern "C" {
     EMSCRIPTEN_KEEPALIVE
     void init_game() {
         targetWord = getRandomWord();
-        std::cout << "Target word initialized." << std::endl; 
+        std::cout << "Target word decided." << std::endl; 
+        std::cout << targetWord << std::endl;
     }
     EMSCRIPTEN_KEEPALIVE
     void check_guess(const char* guess_str, int* result_array) {
