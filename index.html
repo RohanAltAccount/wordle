@@ -13,19 +13,19 @@
     <main>
         <div id="board"></div> 
         
-        <div class="inputContainer">
-            <input type="text" id="guessInput" maxlength="5" placeholder="GUESS">
-            <button onclick="submitGuess()">ENTER</button>
+        <div class="input-container">
+            <input class="guess-input" type="text" id="guessInput" maxlength="5" placeholder="GUESS">
+            <button class="submit-btn" onclick="submitGuess()">ENTER</button>
         </div>
         <section id="end">
-            <h2>By Rohan Modi</h2>
+            <span>By Rohan Modi</span>
         </section>
     </main>
 
     <script>
         var Module = {
             onRuntimeInitialized: function() {
-                console.log("WebAssembly engine loaded successfully!");
+                console.log("weasm loaded ");
             }
         };
     </script>
@@ -50,7 +50,10 @@
                 alert("Only 5 letter strings are accepted");
                 return;
             }
-
+            if (!/^[A-Z]+$/.test(guess)) {
+                alert("Only letters are accepted");
+                return;
+            }
             if (attempts >= maxAttempts) {
                 alert("You lost lol");
                 return;
