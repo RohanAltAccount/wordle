@@ -33,6 +33,7 @@
     
     <script>
         let attempts = 0;
+        let gameOver = false;
         const maxAttempts = 6;
         const board = document.getElementById('board');
         for (let i = 0; i < maxAttempts * 5; i++) {
@@ -41,8 +42,15 @@
             cell.id = 'cell-' + i;
             board.appendChild(cell);
         }
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            submitGuess();
+                  }
+            });
+
 
         function submitGuess() {
+            if (gameOver) return;
             const input = document.getElementById('guessInput');
             const guess = input.value.toUpperCase();
 
@@ -76,9 +84,20 @@
                     cell.classList.add('absent');
                 }
             }
+            const won = results.every(result => result === 2);
+
             Module._free(resultPtr);
             attempts++;
             input.value = '';
+            
+            if (won) {
+                gameOver = true;
+                setTimeout(() => alert("You won!"), 100);
+            } else if (attempts >= maxAttempts) {
+                gameOver = true;
+                setTimeout(() => alert("You lost lol"), 100);
+            }
+
         }
     </script>
 </body>
